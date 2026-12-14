@@ -16,5 +16,18 @@
 # include <unistd.h>
 # include <stdarg.h>
 
+typedef struct s_flags
+{
+    int spec;
+    int width;
+    int left;
+    int zero;
+    int star;
+    int precision;
+    int hash;
+    int space;
+    int plus;
+}   t_flags;
+
 
 #endif

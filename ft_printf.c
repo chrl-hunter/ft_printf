@@ -6,12 +6,13 @@
 /*   By: cperez-h@student.42barcelona.com           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:32:50 by cperez-h          #+#    #+#             */
-/*   Updated: 2026/12/11 01:04:06 by cperez-h         ###   ########.fr       */
+/*   Updated: 2026/12/13 22:42:58 by cperez-h         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "ft_printf.h"
+#include <__stdarg_va_list.h>
 
-void	ft_format()
+int	ft_print_arg(char type, va_list args, t_flags flags)
 {
 	int	len;
 
@@ -32,6 +33,39 @@ void	ft_format()
 		len += ft_print_unsigned(va_args(args, unsigned int), flags);
 	else if (format == '%')
 		len += ft_printchar('%', flags);
+}
+
+int ft_parse_flags(const char *str, int i, va_list args, t_flags *flags)
+{
+    while (str[])
+}
+
+int ft_parse(char *str, va_list args)
+{
+	int		i;
+	int		x;
+	int		count;
+	t_flags	flags;
+
+	i = 0;
+	count = 0;
+	while (str[i++])
+	{
+		flags = ft_flags();
+		if (str[i] == '%' && str[i + 1] != '\0')
+		{
+			x = ft_parse_flags(str, i, args, &flags);
+			if (flags.spec > 0)
+				i = x;
+			if (str[i] != '\0' && flags.spec )
+				count += ft_print_arg(str[i], args flags);
+			else if (str[i] != '\0')
+				count += ft_print_c(str[i]);
+		}
+		else
+			count += ft_print_c(str[i]);
+	}
+	return (count);
 }
 
 int	ft_printf(const char *format, ...)
