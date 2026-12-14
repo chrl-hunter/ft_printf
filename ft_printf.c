@@ -12,7 +12,7 @@
 #include "ft_printf.h"
 #include <__stdarg_va_list.h>
 
-int	ft_print_arg(char type, va_list args, t_flags flags)
+int	ft_print_arg(char format, va_list args, t_flags flags)
 {
 	int	len;
 
@@ -37,10 +37,24 @@ int	ft_print_arg(char type, va_list args, t_flags flags)
 
 int ft_parse_flags(const char *str, int i, va_list args, t_flags *flags)
 {
-    while (str[])
+    while (str[i] && ft_isflag(str[i]))
+    {
+        if (str[i] == '-')
+            *flags = ft_flag_left(*flags);
+        if (str[i] == '#')
+            flags->hash = 1;
+        if (str[i] == ' ')
+            flags->space = 1;
+        if (str[i] == '+')
+            flags->plus = 1;
+        if (str[i] == '0' && flags->left == 0 && flags->width == 0)
+            flags->zero = 1;
+        if (str[i] == '.')
+            i = ft_flag_precision(*str, pos, *args, *flags)
+    }
 }
 
-int ft_parse(char *str, va_list args)
+int ft_parse(const char *str, va_list args)
 {
 	int		i;
 	int		x;
@@ -49,22 +63,23 @@ int ft_parse(char *str, va_list args)
 
 	i = 0;
 	count = 0;
-	while (str[i++])
+	while (str[i])
 	{
-		flags = ft_flags();
+		flags = ft_flags_init();
 		if (str[i] == '%' && str[i + 1] != '\0')
 		{
 			x = ft_parse_flags(str, i, args, &flags);
 			if (flags.spec > 0)
 				i = x;
 			if (str[i] != '\0' && flags.spec )
-				count += ft_print_arg(str[i], args flags);
+				count += ft_print_arg(str[i], args, flags);
 			else if (str[i] != '\0')
 				count += ft_print_c(str[i]);
 		}
 		else
 			count += ft_print_c(str[i]);
 	}
+	i++:
 	return (count);
 }
 
@@ -72,14 +87,13 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		len;
-	int		i;
 
 	if (!format || *format == '\0')
-	i = 0;
+	    return (0);
+	len = 0;
 	va_start(args, format);
-	if (format[i] == '%')
-
-
+	len = ft_parse(format, args);
 	va_end(args);
+	free(args);
 	return (len);
 }
