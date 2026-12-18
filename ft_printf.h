@@ -5,43 +5,25 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: cperez-h@student.42barcelona.com           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 14:50:01 by cperez-h          #+#    #+#             */
-/*   Updated: 2026/12/04 15:29:58 by cperez-h         ###   ########.fr       */
+/*   Created: 2026/12/17 17:28:32 by cperez-h          #+#    #+#             */
+/*   Updated: 2026/12/17 18:07:34 by cperez-h         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#ifndef FT_PRINFT_H
+#ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-#include <type_traits>
 # include <unistd.h>
 # include <stdarg.h>
 
-typedef struct s_flags
-{
-    int spec;
-    int width;
-    int left;
-    int zero;
-    int star;
-    int precision;
-    int hash;
-    int space;
-    int plus;
-}   t_flags;
+int	ft_parse(va_list args, char const format);
+int	ft_printf(char const *format, ...);
 
-// ft_printf.c
-int ft_print_arg(char type, va_list args, t_flags flags);
-int ft_parse_flags(const char *str, int i, va_list args, t_flags *flags);
-int ft_parse(const char *str, va_list args);
-int ft_printf(const char *format, ...);
+int	ft_putchar(int c);
+int	ft_putstr(char *str);
 
-// ft_flags.c
-int ft_isflag(int c);
-int ft_isspec(int c);
-int ft_istype(int c);
-int ft_isdigit(int c);
-
-//ft_printf_utils.c
+int	ft_putnbr(int nbr);
+int	ft_putbase(unsigned long long number,
+		unsigned int base, char format);
+int	ft_putptr(void *ptr);
 
 #endif

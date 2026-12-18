@@ -1,36 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_print_utils.c                                   :+:      :+:    :+:   */
+/*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cperez-h@student.42barcelona.com           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 14:33:37 by cperez-h          #+#    #+#             */
-/*   Updated: 2026/12/10 14:48:43 by cperez-h         ###   ########.fr       */
+/*   Created: 2026/12/17 16:19:03 by cperez-h          #+#    #+#             */
+/*   Updated: 2026/12/17 17:51:00 by cperez-h         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "ft_printf.h"
 
-int	ft_printchar()
+int	ft_putchar(int c)
 {
-	write(1, &c, 1);
+	char	character;
 
-	return (1);
+	character = (char)c;
+	return (write(1, &character, 1));
 }
 
-int	ft_printstr()
+int	ft_putstr(char *str)
 {
 	int	i;
 
 	i = 0;
+	if (!str)
+		return (ft_putstr("(null)"));
 	while (str[i])
-		i =+ ft_printchar(str[i]);
+	{
+		if (ft_putchar(str[i]) < 0)
+			return (-1);
+		i++;
+	}
 	return (i);
-}
-
-int	ft_print_ptr()
-{
-	int i;
-
-
 }
