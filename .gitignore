@@ -2,3 +2,7 @@
 *.a
 *.out
 
+# Local reference and external tester
+/es.subject.pdf
+/printfTester/
+
